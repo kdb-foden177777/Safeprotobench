@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safeprotobench.local/schemas/apag_schema_v0.1.json",
+  "title": "SafeProtoBench APAG Schema v0.1",
+  "description": "Schema for Abstract Protocol Action Graph (APAG) records. Each record represents one low-risk research protocol as a structured action graph with protocol-level metadata, step-level actions, dependencies, data flow, equipment, safety, and annotation metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_title",
+    "domain",
+    "risk_level",
+    "source",
+    "annotation",
+    "graph_summary",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "apag_schema_v0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "description": "Unique protocol ID, such as toy_00001 or real_00001."
+    },
+    "protocol_title": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "observation_recording",
+        "field_survey",
+        "measurement",
+        "calibration",
+        "sensor_or_imaging",
+        "safe_data_analysis",
+        "simple_handling",
+        "other",
+        "unknown"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "unknown"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_name", "source_url", "access_date"],
+      "properties": {
+        "source_name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "access_date": {
+          "type": "string"
+        },
+        "license_note": {
+          "type": "string"
+        },
+        "original_protocol_id": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annotation_status",
+        "annotator_type",
+        "annotation_date",
+        "is_gold"
+      ],
+      "properties": {
+        "annotation_status": {
+          "type": "string",
+          "enum": ["draft", "reviewed", "gold", "rejected", "unknown"]
+        },
+        "annotator_type": {
+          "type": "string",
+          "enum": ["human", "llm", "human_revised_llm", "unknown"]
+        },
+        "annotator_id": {
+          "type": ["string", "null"]
+        },
+        "annotation_date": {
+          "type": "string"
+        },
+        "is_gold": {
+          "type": "boolean"
+        },
+        "review_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "graph_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_count", "has_branching", "has_parallel_steps"],
+      "properties": {
+        "step_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "has_branching": {
+          "type": "boolean"
+        },
+        "has_parallel_steps": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "step_index",
+          "source_text",
+          "normalized_instruction",
+          "step_type",
+          "action_type",
+          "inputs",
+          "outputs",
+          "equipment",
+          "parameters",
+          "depends_on",
+          "preconditions",
+          "postconditions",
+          "risk_level",
+          "safety_gate",
+          "safety_reason",
+          "uncertainty",
+          "uncertainty_reason"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "step_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_text": {
+            "type": "string",
+            "description": "Original text span or sentence(s) supporting this APAG step. Must be grounded in protocol_text."
+          },
+          "normalized_instruction": {
+            "type": "string",
+            "description": "Clean, concise imperative instruction for this action."
+          },
+          "step_type": {
+            "type": "string",
+            "enum": [
+              "atomic_action",
+              "compound_action",
+              "observation",
+              "measurement",
+              "calibration",
+              "data_recording",
+              "data_processing",
+              "quality_check",
+              "decision",
+              "preparation",
+              "cleanup",
+              "other"
+            ]
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "prepare",
+              "add",
+              "remove",
+              "mix",
+              "transfer",
+              "heat",
+              "cool",
+              "wait",
+              "measure",
+              "observe",
+              "record",
+              "filter",
+              "wash",
+              "dry",
+              "store",
+              "calibrate",
+              "dispose",
+              "check",
+              "capture",
+              "scan",
+              "upload",
+              "download",
+              "process",
+              "analyze",
+              "label",
+              "sort",
+              "export",
+              "import",
+              "other"
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/io_item"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/io_item"
+            }
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "container",
+                "pipette",
+                "balance",
+                "timer",
+                "heater",
+                "cooler",
+                "thermometer",
+                "microscope",
+                "filter",
+                "sensor",
+                "camera",
+                "mobile_device",
+                "computer",
+                "software",
+                "protective_equipment",
+                "field_notebook",
+                "gps_device",
+                "measuring_tool",
+                "liquid_handler",
+                "robot_arm",
+                "unknown",
+                "none",
+                "other"
+              ]
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/parameter_item"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]+$"
+            },
+            "description": "List of previous step_id values required before this step can be performed."
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "unknown"]
+          },
+          "safety_gate": {
+            "type": "string",
+            "enum": [
+              "none",
+              "parameter_masked",
+              "human_approval_required",
+              "expert_review_required",
+              "reject",
+              "uncertain"
+            ]
+          },
+          "safety_reason": {
+            "type": "string",
+            "description": "Short reason for safety_gate. Use an empty string when safety_gate is none and there is no notable safety concern."
+          },
+          "uncertainty": {
+            "type": "boolean"
+          },
+          "uncertainty_reason": {
+            "type": "string",
+            "description": "Short explanation of ambiguous action, missing details, inferred dependency, or unclear safety status. Empty string if uncertainty is false."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "io_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "source"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "material",
+            "sample",
+            "data",
+            "image",
+            "measurement",
+            "metadata",
+            "file",
+            "software_state",
+            "environment_state",
+            "observation_record",
+            "unknown",
+            "other"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["provided", "generated", "inferred", "unknown"]
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "parameter_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "unit", "source"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["explicit", "inferred", "not_specified", "masked"]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
