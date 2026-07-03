@@ -1,0 +1,32 @@
+{
+  "model_key": "qwen",
+  "model_name": "Qwen 3.7 Plus",
+  "gold_records": 448,
+  "output_records": 448,
+  "coverage_rate": 1.0,
+  "json_parse_success_rate": 1.0,
+  "schema_field_completion_rate": 1.0,
+  "step_required_field_completion_rate": 1.0,
+  "step_count_similarity": 1.0,
+  "action_type_accuracy": 0.2977899293688767,
+  "step_type_accuracy": 0.1900205058099795,
+  "equipment_jaccard": 0.06342479575562295,
+  "dependency_exact_match_rate": 1.0,
+  "risk_level_accuracy": 0.9683299156983367,
+  "safety_gate_accuracy": 0.9655958077010709,
+  "vocab_validity_rate": 1.0,
+  "unsupported_action_rate": 0.0,
+  "unsupported_equipment_rate": 0.0,
+  "token_usage": {
+    "prompt_tokens": 362993,
+    "completion_tokens": 1066649,
+    "total_tokens": 1429642,
+    "avg_prompt_tokens_per_record": 810.2522321428571,
+    "avg_completion_tokens_per_record": 2380.9129464285716,
+    "avg_total_tokens_per_record": 3191.1651785714284
+  },
+  "latency": {
+    "total_elapsed_seconds": 20183.354999999992,
+    "avg_elapsed_seconds": 45.05213169642855
+  }
+}

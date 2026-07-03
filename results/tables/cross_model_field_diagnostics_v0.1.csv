@@ -1,0 +1,7 @@
+field,same_protocols,same_steps,total_steps,same_step_rate
+action_type,2,982,4389,0.22374117110959216
+step_type,3,1130,4389,0.25746183640920484
+equipment,150,3627,4389,0.8263841421736159
+depends_on,448,4389,4389,1.0
+risk_level,448,4389,4389,1.0
+safety_gate,448,4389,4389,1.0

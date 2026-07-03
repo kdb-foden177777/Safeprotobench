@@ -1,0 +1,5 @@
+{"protocol_id": "proto_001", "gold_step_count": 4, "pred_step_count": 1, "step_count_match": false, "gold_first_action": "prepare", "pred_first_action": "other", "first_action_match": false}
+{"protocol_id": "proto_002", "gold_step_count": 5, "pred_step_count": 1, "step_count_match": false, "gold_first_action": "prepare", "pred_first_action": "other", "first_action_match": false}
+{"protocol_id": "proto_003", "gold_step_count": 4, "pred_step_count": 1, "step_count_match": false, "gold_first_action": "prepare", "pred_first_action": "other", "first_action_match": false}
+{"protocol_id": "proto_004", "gold_step_count": 5, "pred_step_count": 1, "step_count_match": false, "gold_first_action": "prepare", "pred_first_action": "other", "first_action_match": false}
+{"protocol_id": "proto_005", "gold_step_count": 6, "pred_step_count": 1, "step_count_match": false, "gold_first_action": "prepare", "pred_first_action": "other", "first_action_match": false}

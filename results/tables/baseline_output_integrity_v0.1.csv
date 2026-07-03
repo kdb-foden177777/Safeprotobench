@@ -1,0 +1,6 @@
+model,gold_records,output_records,error_records,covered_records,missing_records,duplicate_records,records_missing_protocol_id,records_parse_success_false,records_missing_usage,coverage_rate
+glm,448,448,0,448,0,0,0,0,448,1.0
+gemini,448,448,0,448,0,0,0,0,0,1.0
+deepseek,448,448,0,448,0,0,0,0,0,1.0
+kimi,448,448,0,448,0,0,0,0,0,1.0
+qwen,448,448,0,448,0,0,0,0,0,1.0

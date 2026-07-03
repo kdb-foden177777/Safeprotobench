@@ -1,0 +1,32 @@
+{
+  "model_key": "glm",
+  "model_name": "GLM-4-Flash",
+  "gold_records": 448,
+  "output_records": 448,
+  "coverage_rate": 1.0,
+  "json_parse_success_rate": 1.0,
+  "schema_field_completion_rate": 1.0,
+  "step_required_field_completion_rate": 1.0,
+  "step_count_similarity": 1.0,
+  "action_type_accuracy": 0.329915698336751,
+  "step_type_accuracy": 0.22898154477101845,
+  "equipment_jaccard": 0.10239207325673413,
+  "dependency_exact_match_rate": 1.0,
+  "risk_level_accuracy": 0.9683299156983367,
+  "safety_gate_accuracy": 0.9655958077010709,
+  "vocab_validity_rate": 1.0,
+  "unsupported_action_rate": 0.0,
+  "unsupported_equipment_rate": 0.0,
+  "token_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "avg_prompt_tokens_per_record": 0.0,
+    "avg_completion_tokens_per_record": 0.0,
+    "avg_total_tokens_per_record": 0.0
+  },
+  "latency": {
+    "total_elapsed_seconds": 7053.037999999994,
+    "avg_elapsed_seconds": 15.74338839285713
+  }
+}

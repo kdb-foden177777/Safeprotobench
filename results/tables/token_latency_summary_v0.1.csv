@@ -1,0 +1,6 @@
+model_key,model_name,records,token_source,prompt_tokens,completion_tokens,total_tokens,avg_prompt_tokens_per_record,avg_completion_tokens_per_record,avg_total_tokens_per_record,total_elapsed_seconds,avg_elapsed_seconds
+glm,GLM-4-Flash,448,estimated_raw_chars_div4_prompt_peer_mean_chars=331691,377068,82923,459991,841.669643,185.095982,1026.765625,7053.038,15.743388
+gemini,Gemini 3.1 Lite,448,api_usage,372096,132613,504709,830.571429,296.011161,1126.582589,2001.024,4.466571
+deepseek,DeepSeek V4 Flash,448,api_usage,366258,105526,471784,817.540179,235.549107,1053.089286,1546.856,3.452804
+kimi,Moonshot 1.6,448,api_usage,406927,127510,534437,908.319196,284.620536,1192.939732,4015.753,8.963734
+qwen,Qwen 3.7 Plus,448,api_usage,362993,1066649,1429642,810.252232,2380.912946,3191.165179,20183.355,45.052132

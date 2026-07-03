@@ -1,0 +1,6 @@
+model_key,model_name,variant,variant_description,action_type_accuracy,step_type_accuracy,equipment_jaccard,dependency_exact_match_rate,risk_level_accuracy,safety_gate_accuracy
+average,Five-model average,full_pipeline,当前完整 ultra-fast baseline,0.3267433930157146,0.19332291344568148,0.08601696866708035,1.0,0.9698610169592315,0.9677936275034493
+average,Five-model average,no_model_step_classifier,移除模型 step_type/action_type，改用 majority default=other,0.38171048321717954,0.36498705287767796,0.08601696866708035,1.0,0.9698610169592315,0.9677936275034493
+average,Five-model average,no_equipment_completion,移除本地 equipment 补全，设备列表置空,0.3267433930157146,0.19332291344568148,0.0,1.0,0.9698610169592315,0.9677936275034493
+average,Five-model average,no_dependency_completion,移除本地 depends_on 补全，依赖列表置空,0.3267433930157146,0.19332291344568148,0.08601696866708035,0.14073809994569028,0.9698610169592315,0.9677936275034493
+average,Five-model average,default_low_none_safety,风险/安全门控全部默认 low/none,0.3267433930157146,0.19332291344568148,0.08601696866708035,1.0,0.9698610169592315,0.9677936275034493

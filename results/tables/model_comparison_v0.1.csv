@@ -1,0 +1,6 @@
+model_key,model_name,coverage_rate,json_parse_success_rate,schema_field_completion_rate,step_required_field_completion_rate,step_count_similarity,action_type_accuracy,step_type_accuracy,equipment_jaccard,dependency_exact_match_rate,risk_level_accuracy,safety_gate_accuracy,vocab_validity_rate,unsupported_action_rate,unsupported_equipment_rate
+glm,GLM-4-Flash,1.0,1.0,1.0,1.0,1.0,0.329916,0.228982,0.102392,1.0,0.96833,0.965596,1.0,0.0,0.0
+gemini,Gemini 3.1 Lite,1.0,1.0,1.0,1.0,1.0,0.256778,0.171337,0.063425,1.0,0.96833,0.965596,1.0,0.0,0.0
+deepseek,DeepSeek V4 Flash,1.0,1.0,1.0,1.0,1.0,0.329916,0.190248,0.063425,1.0,0.96833,0.965596,1.0,0.0,0.0
+kimi,Moonshot 1.6,1.0,1.0,1.0,1.0,1.0,0.323992,0.207109,0.063425,1.0,0.96833,0.965596,1.0,0.0,0.0
+qwen,Qwen 3.7 Plus,1.0,1.0,1.0,1.0,1.0,0.29779,0.190021,0.063425,1.0,0.96833,0.965596,1.0,0.0,0.0

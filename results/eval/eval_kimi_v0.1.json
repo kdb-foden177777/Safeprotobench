@@ -1,0 +1,32 @@
+{
+  "model_key": "kimi",
+  "model_name": "Moonshot 1.6",
+  "gold_records": 448,
+  "output_records": 448,
+  "coverage_rate": 1.0,
+  "json_parse_success_rate": 1.0,
+  "schema_field_completion_rate": 1.0,
+  "step_required_field_completion_rate": 1.0,
+  "step_count_similarity": 1.0,
+  "action_type_accuracy": 0.3239917976760082,
+  "step_type_accuracy": 0.20710868079289133,
+  "equipment_jaccard": 0.06342479575562295,
+  "dependency_exact_match_rate": 1.0,
+  "risk_level_accuracy": 0.9683299156983367,
+  "safety_gate_accuracy": 0.9655958077010709,
+  "vocab_validity_rate": 1.0,
+  "unsupported_action_rate": 0.0,
+  "unsupported_equipment_rate": 0.0,
+  "token_usage": {
+    "prompt_tokens": 406927,
+    "completion_tokens": 127510,
+    "total_tokens": 534437,
+    "avg_prompt_tokens_per_record": 908.3191964285714,
+    "avg_completion_tokens_per_record": 284.6205357142857,
+    "avg_total_tokens_per_record": 1192.939732142857
+  },
+  "latency": {
+    "total_elapsed_seconds": 4015.753000000002,
+    "avg_elapsed_seconds": 8.963734375000005
+  }
+}
